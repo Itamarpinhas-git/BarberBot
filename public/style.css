@@ -1,0 +1,549 @@
+/* public/style.css */
+:root {
+  --whatsapp-green: #25D366;
+  --whatsapp-dark-green: #128C7E;
+  --whatsapp-light-green: #DCF8C6;
+  --whatsapp-teal: #075E54;
+  --whatsapp-blue: #34B7F1;
+}
+
+/* WhatsApp background with pattern */
+.wa-background {
+  background-color: white
+  /*background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2325D366' fill-opacity='0.07'%3E%3Cpath d='M0 38.59l2.83-2.83 1.41 1.41L1.41 40H0v-1.41zM0 1.4l2.83 2.83 1.41-1.41L1.41 0H0v1.41zM38.59 40l-2.83-2.83 1.41-1.41L40 38.59V40h-1.41zM40 1.41l-2.83 2.83-1.41-1.41L38.59 0H40v1.41zM20 18.6l2.83-2.83 1.41 1.41L21.41 20l2.83 2.83-1.41 1.41L20 21.41l-2.83 2.83-1.41-1.41L18.59 20l-2.83-2.83 1.41-1.41L20 18.59z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  */min-height: 100vh;
+  position: relative;
+  padding-top: 0;
+}
+
+/* Gradient overlay */
+.wa-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none; /* Remove the gradient */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wa-background > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile specific styles for the large text */
+@media (max-width: 640px) {
+  .text-big-highlight {
+    font-size: small; /* Smaller size on mobile */
+    text-align: end; /* Center text for smaller screens */
+    line-height: 1.2;
+    letter-spacing: 1px;
+    color: var(--whatsapp-dark-green);
+  }
+}
+
+/* Make sure logout button aligns on the same line as the logo */
+nav .sm\\:flex-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav .sm\\:flex-row .text-white {
+  margin-right: 10px;
+}
+
+nav .sm\\:flex-row .bg-white {
+  margin-left: 10px;
+}
+
+/* Mobile navigation bar */
+nav {
+  background-color: white;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Define a custom font and apply it to the text you want to enhance */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+
+.textFont {
+  font-family: 'Roboto', sans-serif;
+}
+
+.text-big-highlight {
+    font-family: 'Roboto', sans-serif; /* Choose the font family */
+    font-size: 3rem; /* Large text size */
+    font-weight: bold; /* Make the text bold */
+    color: white; /* Set color to WhatsApp's green or any other color you prefer */
+    text-align: center;
+    line-height: 1.2;
+    color: var(--whatsapp-teal);
+    text-transform: uppercase; /* Optional, to make it all uppercase */
+    letter-spacing: 2px; /* Optional, to add some spacing between the letters */
+}
+
+nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: -1;
+}
+
+/* WhatsApp logo */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.wa-logo {
+  height: 40px;
+  margin-right: 10px;
+}
+
+/* Responsive logo size */
+@media (max-width: 640px) {
+  .wa-logo {
+    height: 32px;
+    margin-right: 8px;
+  }
+}
+
+/* Mobile layout adjustments */
+@media (max-width: 640px) {
+  .logo-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wa-logo {
+    height: 30px; /* smaller logo for mobile */
+    margin-right: 0;
+  }
+
+  .text-sm {
+    font-size: 0.875rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .bg-whatsapp-dark {
+    background-color: var(--whatsapp-dark-green);
+    padding: 4px 8px;
+    border-radius: 12px;
+  }
+
+  .bg-whatsapp-dark {
+    background-color: var(--whatsapp-dark-green);
+    padding: 4px 8px;
+    border-radius: 12px;
+  }
+}
+
+/* Adjust log container visibility on mobile */
+@media (max-width: 640px) {
+  .log-container {
+    height: 150px;
+    font-size: 0.75rem;
+    overflow-y: auto;
+  }
+
+  .admin-only {
+    display: none; /* Hide log section for non-admin users */
+  }
+}
+
+@media (max-width: 640px) {
+  html, body {
+    scroll-padding-top: 80px; /* Adjust padding for sticky nav */
+  }
+}
+
+@media (max-width: 640px) {
+  .connection-card {
+    width: 100%; /* Full-width connection cards on mobile */
+  }
+
+  .connection-card .grid-cols-2 {
+    gap: 10px;
+  }
+}
+
+/* Form focus styles */
+.focus\:ring-whatsapp:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgba(37, 211, 102, var(--tw-ring-opacity));
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.focus\:border-whatsapp:focus {
+  --tw-border-opacity: 1;
+  border-color: rgba(37, 211, 102, var(--tw-border-opacity));
+}
+
+/* Tailwind extensions for WhatsApp colors */
+.bg-whatsapp {
+  background-color: var(--whatsapp-green);
+}
+
+.bg-whatsapp-dark {
+  background-color: var(--whatsapp-dark-green);
+}
+
+.bg-whatsapp-light {
+  background-color: var(--whatsapp-light-green);
+}
+
+.bg-whatsapp-teal {
+  background-color: var(--whatsapp-teal);
+}
+
+.text-whatsapp {
+  color: var(--whatsapp-green);
+}
+
+.text-whatsapp-dark {
+  color: var(--whatsapp-dark-green);
+}
+
+.border-whatsapp {
+  border-color: var(--whatsapp-green);
+}
+
+.border-whatsapp-dark-green {
+  border-color: var(--whatsapp-dark-green);
+}
+
+/* Connection card status indicators */
+.status-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.status-indicator.active {
+  background-color: var(--whatsapp-green);
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.8);
+}
+
+.status-indicator.inactive {
+  background-color: #9CA3AF; /* gray-400 */
+}
+
+/* Animation for form inputs */
+@keyframes formInputAnimation {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+input {
+  animation: formInputAnimation 0.5s ease forwards;
+}
+
+input:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+input:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+input:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Button hover effects */
+button {
+  transition: all 0.2s ease;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Card animation */
+.bg-white {
+  animation: cardAnimation 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes cardAnimation {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Log entries */
+.log-entry {
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 4px;
+}
+
+.log-timestamp {
+  color: #6B7280; /* gray-500 */
+  font-size: 0.75rem;
+  margin-right: 4px;
+}
+
+.log-info {
+  color: #2563EB; /* blue-600 */
+}
+
+.log-success {
+  color: var(--whatsapp-dark-green);
+}
+
+.log-error {
+  color: #DC2626; /* red-600 */
+}
+
+.log-warning {
+  color: #D97706; /* amber-600 */
+}
+
+/* Notification area */
+.notification-area.success {
+  background-color: rgba(37, 211, 102, 0.1);
+  color: var(--whatsapp-dark-green);
+  border: 1px solid rgba(37, 211, 102, 0.3);
+}
+
+.notification-area.error {
+  background-color: rgba(220, 38, 38, 0.1);
+  color: #DC2626; /* red-600 */
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+/* Mobile-specific styles */
+@media (max-width: 640px) {
+  /* More compact spacing */
+  .connection-card {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  
+  /* Smaller fonts on mobile */
+  .connection-card .text-lg {
+    font-size: 1rem;
+  }
+  
+  .connection-card .text-sm {
+    font-size: 0.75rem;
+  }
+  
+  /* Adjust QR placeholder */
+  .qr-placeholder {
+    padding: 10px;
+  }
+  
+  .qr-placeholder img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Button text adjustments */
+  .connection-card button span {
+    font-size: 0.875rem;
+  }
+  
+  /* Connection grid - 2 columns on mobile */
+  .connection-card .grid-cols-2 {
+    gap: 8px;
+  }
+  
+  /* Log area adjustments */
+  #logArea {
+    height: 150px;
+    font-size: 0.75rem;
+  }
+  
+  /* Nav bar adjustments */
+  nav .text-xl {
+    font-size: 1.1rem;
+  }
+  
+  /* Fix icon spacing */
+  [dir="rtl"] .fa, 
+  [dir="rtl"] .fas {
+    margin-left: 6px;
+    margin-right: 0;
+  }
+  
+  /* Fix button spacing */
+  [dir="rtl"] button i {
+    margin-left: 6px;
+    margin-right: 0;
+  }
+}
+
+/* Fix for RTL on mobile */
+@media (max-width: 640px) {
+  [dir="rtl"] .flex.flex-col {
+    flex-direction: column;
+  }
+  
+  /* Make sure grid behaves correctly */
+  .grid-cols-2 > * {
+    width: 100%;
+  }
+
+  /* Make sure connection cards have full width */
+  .connection-card {
+    width: 100%;
+  }
+}
+
+nav {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.user-menu-trigger, .mobile-user-menu-trigger {
+  transition: all 0.2s ease;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.user-menu-trigger:hover, .mobile-user-menu-trigger:hover {
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+/* Dropdown styling */
+.user-dropdown, .mobile-user-dropdown {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.user-dropdown:not(.hidden), .mobile-user-dropdown:not(.hidden) {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Hamburger menu icon */
+.menu-icon, .menu-icon-mobile {
+  width: 24px;
+  height: 18px;
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.menu-icon span, .menu-icon-mobile span {
+  display: block;
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: #10b981;
+  border-radius: 3px;
+  opacity: 1;
+  left: 0;
+  transform: rotate(0deg);
+  transition: .25s ease-in-out;
+}
+
+/* Position the three lines */
+.menu-icon span:nth-child(1), .menu-icon-mobile span:nth-child(1) {
+  top: 0px;
+}
+
+.menu-icon span:nth-child(2), .menu-icon-mobile span:nth-child(2) {
+  top: 8px;
+}
+
+.menu-icon span:nth-child(3), .menu-icon-mobile span:nth-child(3) {
+  top: 16px;
+}
+
+/* Animation for open state */
+.menu-icon.open span:nth-child(1), .menu-icon-mobile.open span:nth-child(1) {
+  top: 8px;
+  transform: rotate(135deg);
+}
+
+.menu-icon.open span:nth-child(2), .menu-icon-mobile.open span:nth-child(2) {
+  opacity: 0;
+  right: -60px;
+}
+
+.menu-icon.open span:nth-child(3), .menu-icon-mobile.open span:nth-child(3) {
+  top: 8px;
+  transform: rotate(-135deg);
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  nav {
+    min-height: 70px;
+  }
+  
+  .menu-icon-mobile {
+    width: 20px;
+    height: 16px;
+  }
+  
+  .menu-icon-mobile span {
+    height: 2px;
+  }
+  
+  .menu-icon-mobile span:nth-child(2) {
+    top: 7px;
+  }
+  
+  .menu-icon-mobile span:nth-child(3) {
+    top: 14px;
+  }
+}

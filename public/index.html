@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <!-- Favicon icon -->
+  <link rel="icon" type="image/png" href="LogoIcon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> בוט  BotifyBiz </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen" dir="rtl">
+  <div class="wa-background">
+   
+<!-- Fixed navbar with dynamic username display -->
+<nav class="bg-white border-b border-whatsapp-dark-green shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-6 py-4">
+    <!-- Desktop layout -->
+    <div class="hidden sm:flex sm:justify-between sm:items-center sm:flex-row">
+      <div class="logo-container flex items-center">
+        <img src="Logo.png" alt="לוגו ווטסאפ" class="wa-logo h-12">
+      </div>
+      <div class="flex-grow"></div>
+      <div class="flex items-center mr-10">
+        <div class="relative">
+          <div class="flex items-center text-whatsapp-dark cursor-pointer user-menu-trigger">
+            <i class="fas fa-user-circle text-2xl mr-3"></i>
+            <div class="flex items-center">
+              <span id="actualUsername" class="font-medium text-lg"></span>
+              <div class="menu-icon ml-3">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="user-dropdown absolute right-0 top-full mt-2 w-52 bg-white border border-gray-200 rounded-lg shadow-lg z-50 hidden">
+            <div class="p-3 border-b border-gray-200">
+              <span class="text-sm text-gray-500">מחובר כ:</span>
+              <!-- Add a fallback text to ensure something is always visible -->
+              <span id="dropdownUserInfo" class="font-medium block">
+                <script>
+                  // Inline script that sets the username directly
+                  document.write(window.currentUser ? window.currentUser.username : 'משתמש');
+                </script>
+              </span>
+            </div>
+            <div class="p-2">
+              <button id="logoutBtn" class="w-full text-right px-3 py-2 text-red-600 hover:bg-gray-100 rounded transition flex items-center">
+                <i class="fas fa-sign-out-alt ml-2"></i> התנתק
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile layout -->
+    <div class="sm:hidden">
+      <div class="flex justify-between items-center">
+        <div class="logo-container flex items-center">
+          <img src="Logo.png" alt="לוגו ווטסאפ" class="wa-logo h-10">
+        </div>
+        <div class="flex-grow"></div>
+        <div class="relative mx-4">
+          <div class="flex items-center text-whatsapp-dark cursor-pointer mobile-user-menu-trigger">
+            <i class="fas fa-user-circle text-xl mr-2"></i>
+            <div class="flex items-center">
+              <span id="mobileActualUsername" class="font-medium"></span>
+              <div class="menu-icon-mobile ml-2">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          <div class="mobile-user-dropdown absolute right-0 top-full mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-50 hidden">
+            <div class="p-2">
+              <button id="logoutBtnMobile" class="w-full text-right px-3 py-2 text-red-600 hover:bg-gray-100 rounded transition flex items-center">
+                <i class="fas fa-sign-out-alt ml-2"></i> התנתק
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+  <div>
+<h1 class="text-big-highlight text-center mt-6">
+הלקוחות מדברים—והתור כבר נקבע.
+</h1>
+<p class="text-center">
+בלי להוריד אפליקציה. בלי לחכות. בלי התעסקות.<br>
+ואתם נהנים מתורים שמתמלאים לבד.
+</p>    <div class="bg-whatsapp-dark rounded-full px-2 py-0.5 inline-block mt-1 hidden admin-only">
+      <p class="text-xs text-white">
+        <i class="fas fa-users "></i> פעילים: <span id="activeClientCountMobile">1</span>
+      </p>
+    </div>
+  </div>
+    <div class="container mx-auto px-3 py-4 sm:px-4 sm:py-6">
+      <!-- Desktop description (hidden on mobile) -->
+      <div class="hidden sm:block mb-6">
+        <div class="bg-whatsapp-dark rounded-full px-4 py-1 inline-block mt-2 hidden admin-only">
+          <p class="text-sm text-white ">
+            <i class="fas fa-users "></i> לקוחות פעילים: <span id="activeClientCount">1</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- כפתור הוספת חיבור -->
+      <div class="max-w-4xl mx-auto mb-4 sm:mb-6 flex justify-between items-center">
+        <h2 class="text-lg sm:text-xl font-bold text-whatsapp-dark flex items-center">
+          <i class="fas fa-mobile-alt ml-2"></i> החיבורים שלך לווטסאפ
+        </h2>
+        <button id="addConnectionBtn" class="bg-whatsapp hover:bg-whatsapp-dark text-white py-2 px-3 sm:px-4 rounded-lg transition flex items-center justify-center text-sm sm:text-base">
+          <i class="fas fa-plus ml-2"></i> הוסף חיבור חדש
+        </button>
+      </div>
+
+      <!-- רשימת חיבורים -->
+      <div id="connectionList" class="max-w-4xl mx-auto grid gap-4 mb-6">
+        <!-- הכרטיסים יתווספו כאן -->
+      </div>
+
+      <!-- תבנית חיבור -->
+      <template id="connectionTemplate">
+        <div class="connection-card bg-white rounded-lg shadow-lg p-4 transition transform hover:scale-[1.01]" data-session-id="">
+          <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4">
+            <div class="mb-2 sm:mb-0">
+              <h3 class="text-lg font-bold text-gray-800 flex items-center">
+                <i class="fas fa-user-circle ml-2 text-whatsapp"></i>
+                <span class="connection-name">שם החיבור</span>
+              </h3>
+              <p class="text-sm text-gray-500 connection-id">מזהה: session_12345678</p>
+            </div>
+            <div class="flex items-center">
+              <span class="status-indicator ml-2"></span>
+              <span class="status-text font-medium">בודק מצב...</span>
+            </div>
+          </div>
+
+          <div class="qr-placeholder mb-4 border border-gray-300 rounded-lg p-4 text-center bg-gray-50">
+            <p class="text-gray-500">קוד QR יוצג כאן בעת הצורך</p>
+          </div>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button class="start-btn bg-whatsapp hover:bg-whatsapp-dark text-white py-2 px-2 rounded-lg transition flex items-center justify-center">
+              <i class="fas fa-play ml-1 sm:ml-2"></i> <span>הפעל</span>
+            </button>
+            <button class="stop-btn bg-red-500 hover:bg-red-600 text-white py-2 px-2 rounded-lg transition flex items-center justify-center">
+              <i class="fas fa-stop ml-1 sm:ml-2"></i> <span>השבת</span>
+            </button>
+            <button class="reset-btn text-white py-2 px-2 rounded-lg transition duration-200 ease-in-out flex items-center justify-center hover:scale-105"
+              style="background-color: #ff7a29;">
+              <i class="fas fa-sync-alt ml-1 sm:ml-2"></i> <span>אפס</span>
+            </button>
+            <button class="delete-btn bg-gray-600 hover:bg-gray-700 text-white py-2 px-2 rounded-lg transition flex items-center justify-center">
+              <i class="fas fa-trash-alt ml-1 sm:ml-2"></i> <span>מחק</span>
+            </button>
+          </div>
+
+          <div class="log-container mt-4 max-h-48 overflow-y-auto border border-gray-300 rounded-lg p-3 text-sm font-mono bg-gray-50 hidden admin-only">
+            <!-- לוגים יוצגו כאן -->
+          </div>
+
+          <div class="notification-area hidden py-2 px-4 rounded-md text-sm mt-3"></div>
+        </div>
+      </template>
+
+      <!-- אזור לוג כללי -->
+      <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-4">
+        <h2 class="text-lg sm:text-xl font-semibold mb-2 text-gray-800 flex items-center">
+          <i class="fas fa-history ml-2 text-whatsapp"></i>יומן פעולות
+        </h2>
+        <div id="logArea" class="h-48 overflow-y-auto border border-gray-300 rounded-lg p-3 text-sm font-mono bg-gray-50 admin-only">
+          <!-- פעולות יופיעו כאן -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- כפתור התנתקות חרום -->
+  <div style="position: fixed; bottom: 20px; right: 20px;">
+    <button id="emergencyLogout" style="background-color: #f44336;visibility: hidden; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+      התנתקות מיידית
+    </button>
+  </div>
+  <script src="app.js"></script>
+  <script>
+  // Fixed script with improved username updating
+document.addEventListener('DOMContentLoaded', function() {
+  // Emergency logout functionality
+  document.getElementById('emergencyLogout').addEventListener('click', function() {
+    document.cookie.split(';').forEach(function(c) {
+      document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
+      document.cookie = c.trim().split('=')[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;domain=' + window.location.hostname;
+    });
+
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.href = '/';
+    setTimeout(function() {
+      window.location.replace('/');
+    }, 100);
+  });
+
+  // Make mobile logout button work the same as desktop
+  const logoutBtnMobile = document.getElementById('logoutBtnMobile');
+  const logoutBtn = document.getElementById('logoutBtn');
+  
+  if (logoutBtnMobile && logoutBtn) {
+    logoutBtnMobile.addEventListener('click', function() {
+      logoutBtn.click();
+    });
+  }
+
+  // Sync client count between mobile and desktop views
+  window.updateClientCount = function(count) {
+    if (document.getElementById('activeClientCount')) {
+      document.getElementById('activeClientCount').textContent = count;
+    }
+    if (document.getElementById('activeClientCountMobile')) {
+      document.getElementById('activeClientCountMobile').textContent = count;
+    }
+  };
+
+  // Menu toggle animation for desktop
+  const userMenuTrigger = document.querySelector('.user-menu-trigger');
+  const userDropdown = document.querySelector('.user-dropdown');
+  const menuIcon = document.querySelector('.menu-icon');
+  
+  if (userMenuTrigger && userDropdown) {
+    userMenuTrigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      userDropdown.classList.toggle('hidden');
+      if (menuIcon) {
+        menuIcon.classList.toggle('open');
+      }
+    });
+  }
+  
+  // Menu toggle animation for mobile
+  const mobileUserMenuTrigger = document.querySelector('.mobile-user-menu-trigger');
+  const mobileUserDropdown = document.querySelector('.mobile-user-dropdown');
+  const mobileMenuIcon = document.querySelector('.menu-icon-mobile');
+  
+  if (mobileUserMenuTrigger && mobileUserDropdown) {
+    mobileUserMenuTrigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      mobileUserDropdown.classList.toggle('hidden');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.classList.toggle('open');
+      }
+    });
+  }
+  
+  // Close dropdowns when clicking elsewhere
+  document.addEventListener('click', function() {
+    if (userDropdown && !userDropdown.classList.contains('hidden')) {
+      userDropdown.classList.add('hidden');
+      if (menuIcon) {
+        menuIcon.classList.remove('open');
+      }
+    }
+    
+    if (mobileUserDropdown && !mobileUserDropdown.classList.contains('hidden')) {
+      mobileUserDropdown.classList.add('hidden');
+      if (mobileMenuIcon) {
+        mobileMenuIcon.classList.remove('open');
+      }
+    }
+  });
+  
+  // Store the original updateUserInfo function
+  const originalUpdateUserInfo = window.updateUserInfo;
+  
+  // Create our new version that properly updates all username elements
+  window.updateUserInfo = function(user) {
+    console.log("Updating user info with:", user);  // Debug log
+    
+    // First call the original function if it exists
+    if (typeof originalUpdateUserInfo === 'function') {
+      originalUpdateUserInfo(user);
+    }
+    
+    // Directly check if user exists and has a username
+    if (!user || !user.username) {
+      console.error("Invalid user object:", user);  // Debug log
+      return;
+    }
+    
+    // Update standard user info displays with full content (name + admin badge if needed)
+    const displayContent = `
+      <span class="font-medium">${user.username}</span>
+      ${user.isAdmin ? '<span class="ml-2 text-xs bg-yellow-500 text-white rounded-full px-2 py-1">Admin</span>' : ''}
+    `;
+    
+    // Update all username display locations, checking each element exists first
+    
+    // Original elements
+    const userInfoEl = document.getElementById('userInfo');
+    if (userInfoEl) {
+      userInfoEl.innerHTML = displayContent;
+    }
+    
+    const mobileUserInfoEl = document.getElementById('mobileUserInfo');
+    if (mobileUserInfoEl) {
+      mobileUserInfoEl.innerHTML = displayContent;
+    }
+    
+    // New elements with just the username text
+    const actualUsernameEl = document.getElementById('actualUsername');
+    if (actualUsernameEl) {
+      actualUsernameEl.textContent = user.username;
+    }
+    
+    const mobileActualUsernameEl = document.getElementById('mobileActualUsername');
+    if (mobileActualUsernameEl) {
+      mobileActualUsernameEl.textContent = user.username;
+    }
+    
+    // Dropdown info - this should be just the plain username
+    const dropdownUserInfoEl = document.getElementById('dropdownUserInfo');
+    if (dropdownUserInfoEl) {
+      dropdownUserInfoEl.textContent = user.username;
+      console.log("Updated dropdownUserInfo with:", user.username);  // Debug log
+    }
+  };
+  
+  // Attempt to force a refresh of the username if the user data is already available
+  if (window.currentUser) {
+    window.updateUserInfo(window.currentUser);
+  }
+});
+window.addEventListener('load', function() {
+  // Get username directly from the server
+  fetch('/api/connections')
+    .then(res => res.json())
+    .then(data => {
+      if (data.success && data.user && data.user.username) {
+        // Found username, update all relevant elements
+        document.querySelectorAll('[id$="UserInfo"], [id$="Username"]').forEach(el => {
+          if (el.id === 'dropdownUserInfo') {
+            el.textContent = data.user.username;
+          } else {
+            const adminBadge = data.user.isAdmin ? 
+              '<span class="ml-2 text-xs bg-yellow-500 text-white rounded-full px-2 py-1">Admin</span>' : '';
+            el.innerHTML = `<span class="font-medium">${data.user.username}</span>${adminBadge}`;
+          }
+        });
+      }
+    });
+});
+
+  </script>
+<script>
+  // Immediately fetch user data when page loads
+  (function initUser() {
+    fetch('/api/connections')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.user) {
+          window.currentUser = data.user;
+          // Update UI elements
+          if (typeof updateUserInfo === 'function') {
+            updateUserInfo(data.user);
+          }
+        }
+      })
+      .catch(error => {
+        console.error('User init error:', error);
+      });
+  })();
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script> <!-- 👈 NOW it works -->
+  
+</body>
+</html>
